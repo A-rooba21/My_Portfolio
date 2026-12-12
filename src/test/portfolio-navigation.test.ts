@@ -36,4 +36,16 @@ describe("Portfolio navigation", () => {
     expect(toggle?.getAttribute("aria-expanded")).toBe("false");
     expect(document.activeElement?.id).toBe("education");
   });
+
+  it.each(["home", "about", "education", "skills", "projects", "contact"])("navigates to the existing %s section and closes the menu", (sectionId) => {
+    const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+    const link = document.querySelector<HTMLAnchorElement>(`#main-navigation a[href="#${sectionId}"]`);
+    const section = document.getElementById(sectionId);
+    expect(section).not.toBeNull();
+    expect(link).not.toBeNull();
+    toggle?.click();
+    link?.click();
+    expect(toggle?.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(section);
+  });
 });
